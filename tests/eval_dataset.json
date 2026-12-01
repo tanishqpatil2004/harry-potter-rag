@@ -1,0 +1,273 @@
+{
+  "retrieval_questions": [
+    {
+      "id": "fact_01",
+      "category": "fact",
+      "question": "What does Neville Longbottom's boggart turn into?",
+      "expected_answer": "Professor Snape dressed in Neville's grandmother's clothes (vulture hat, green dress, red handbag).",
+      "expected_targets": [[3, 7]]
+    },
+    {
+      "id": "fact_02",
+      "category": "fact",
+      "question": "What is the wood and core of Harry Potter's wand?",
+      "expected_answer": "Holly and phoenix feather, eleven inches.",
+      "expected_targets": [[1, 5]]
+    },
+    {
+      "id": "fact_03",
+      "category": "fact",
+      "question": "What does a bezoar cure when shoved down someone's throat?",
+      "expected_answer": "Most poisons.",
+      "expected_targets": [[1, 8], [6, 18]]
+    },
+    {
+      "id": "fact_04",
+      "category": "fact",
+      "question": "What monster lives inside the Chamber of Secrets and how does Harry kill it?",
+      "expected_answer": "A Basilisk, which Harry kills with the Sword of Gryffindor.",
+      "expected_targets": [[2, 16], [2, 17]]
+    },
+    {
+      "id": "fact_05",
+      "category": "fact",
+      "question": "What plant did Harry eat to breathe underwater during the second Triwizard task?",
+      "expected_answer": "Gillyweed.",
+      "expected_targets": [[4, 26]]
+    },
+    {
+      "id": "fact_06",
+      "category": "fact",
+      "question": "How did Harry trick Lucius Malfoy into freeing Dobby?",
+      "expected_answer": "He slipped his own sock inside Tom Riddle's diary and handed it to Lucius, who threw it to Dobby.",
+      "expected_targets": [[2, 18]]
+    },
+    {
+      "id": "fact_07",
+      "category": "fact",
+      "question": "Who is the only known maker of the Sorcerer's Stone?",
+      "expected_answer": "Nicolas Flamel.",
+      "expected_targets": [[1, 13]]
+    },
+    {
+      "id": "fact_08",
+      "category": "fact",
+      "question": "What happens if someone breaks an Unbreakable Vow?",
+      "expected_answer": "They die.",
+      "expected_targets": [[6, 2], [6, 15]]
+    },
+    {
+      "id": "fact_09",
+      "category": "fact",
+      "question": "Who killed Voldemort's snake Nagini during the Battle of Hogwarts?",
+      "expected_answer": "Neville Longbottom, using Godric Gryffindor's sword.",
+      "expected_targets": [[7, 36]]
+    },
+    {
+      "id": "fact_10",
+      "category": "fact",
+      "question": "Why are Harry Potter and Luna Lovegood able to see Thestrals?",
+      "expected_answer": "They can only be seen by people who have seen death.",
+      "expected_targets": [[5, 10], [5, 21]]
+    },
+    {
+      "id": "fact_11",
+      "category": "fact",
+      "question": "What does the Mirror of Erised show a person who looks into it?",
+      "expected_answer": "The deepest, most desperate desire of their heart.",
+      "expected_targets": [[1, 12]]
+    },
+    {
+      "id": "fact_12",
+      "category": "fact",
+      "question": "Who are Delphi's biological parents in Harry Potter and the Cursed Child?",
+      "expected_answer": "Lord Voldemort and Bellatrix Lestrange.",
+      "expected_targets": [[8, 58], [8, 70]]
+    },
+    {
+      "id": "alias_01",
+      "category": "alias",
+      "question": "Who is Padfoot and what animal form does he take?",
+      "expected_answer": "Sirius Black, an unregistered Animagus who transforms into a large black dog.",
+      "expected_targets": [[3, 18], [3, 19], [3, 21]]
+    },
+    {
+      "id": "alias_02",
+      "category": "alias",
+      "question": "Which wizard was known as Prongs among the Marauders?",
+      "expected_answer": "James Potter (Harry's father), whose Animagus form was a stag.",
+      "expected_targets": [[3, 18], [3, 21]]
+    },
+    {
+      "id": "alias_03",
+      "category": "alias",
+      "question": "Who was the wizard hiding in disguise as Ron's pet rat Scabbers?",
+      "expected_answer": "Peter Pettigrew (Wormtail).",
+      "expected_targets": [[3, 18], [3, 19]]
+    },
+    {
+      "id": "alias_04",
+      "category": "alias",
+      "question": "Who is the Half-Blood Prince and why did he use that name?",
+      "expected_answer": "Severus Snape, because his mother's maiden name was Eileen Prince and his father was a Muggle.",
+      "expected_targets": [[6, 28]]
+    },
+    {
+      "id": "alias_05",
+      "category": "alias",
+      "question": "Who does the initial R.A.B. inside the fake Horcrux locket stand for?",
+      "expected_answer": "Regulus Arcturus Black.",
+      "expected_targets": [[7, 10]]
+    },
+    {
+      "id": "alias_06",
+      "category": "alias",
+      "question": "Who was actually impersonating Mad-Eye Moody during Harry's fourth year?",
+      "expected_answer": "Barty Crouch Jr. using Polyjuice Potion.",
+      "expected_targets": [[4, 35]]
+    },
+    {
+      "id": "alias_07",
+      "category": "alias",
+      "question": "Who is the Gray Lady ghost of Ravenclaw Tower and what Horcrux did she hide?",
+      "expected_answer": "Helena Ravenclaw, daughter of Rowena Ravenclaw, who stole and hid Ravenclaw's lost diadem.",
+      "expected_targets": [[7, 31]]
+    },
+    {
+      "id": "alias_08",
+      "category": "alias",
+      "question": "Who used the secret nickname Snuffles while hiding in a cave near Hogsmeade?",
+      "expected_answer": "Sirius Black.",
+      "expected_targets": [[4, 27], [4, 28]]
+    },
+    {
+      "id": "alias_09",
+      "category": "alias",
+      "question": "Which character goes by the alias the Augurey in Cursed Child?",
+      "expected_answer": "Delphi (Delphini Diggory).",
+      "expected_targets": [[8, 42], [8, 55], [8, 70]]
+    },
+    {
+      "id": "spell_item_01",
+      "category": "spell_item",
+      "question": "What does the spell Sectumsempra do when Harry casts it on Draco Malfoy?",
+      "expected_answer": "It slashes deep wounds across the victim as if cut by an invisible sword (countered by Snape's Vulnera Sanentur).",
+      "expected_targets": [[6, 24]]
+    },
+    {
+      "id": "spell_item_02",
+      "category": "spell_item",
+      "question": "What effect does Felix Felicis have on the drinker?",
+      "expected_answer": "Liquid Luck—it makes everything the drinker attempts succeed for a period of time.",
+      "expected_targets": [[6, 9], [6, 14], [6, 22]]
+    },
+    {
+      "id": "spell_item_03",
+      "category": "spell_item",
+      "question": "What is the Hand of Glory from Borgin and Burkes and what does it do?",
+      "expected_answer": "A shriveled hand on a cushion that gives light only to the holder when a candle is placed in it.",
+      "expected_targets": [[2, 4], [6, 6]]
+    },
+    {
+      "id": "spell_item_04",
+      "category": "spell_item",
+      "question": "What exact incantation conjures the Dark Mark in the sky?",
+      "expected_answer": "Morsmordre.",
+      "expected_targets": [[4, 9]]
+    },
+    {
+      "id": "spell_item_05",
+      "category": "spell_item",
+      "question": "What charm did Ron cast to knock out the mountain troll in the girls' bathroom?",
+      "expected_answer": "Wingardium Leviosa, levitating the troll's own club.",
+      "expected_targets": [[1, 10]]
+    },
+    {
+      "id": "spell_item_06",
+      "category": "spell_item",
+      "question": "How long does a single dose of Polyjuice Potion transform someone?",
+      "expected_answer": "One hour.",
+      "expected_targets": [[2, 10], [2, 12]]
+    },
+    {
+      "id": "spell_item_07",
+      "category": "spell_item",
+      "question": "What causes Priori Incantatem when Harry and Voldemort's wands clash?",
+      "expected_answer": "Their wands share twin cores (feathers from the same phoenix, Fawkes) and cannot properly fight each other.",
+      "expected_targets": [[4, 34], [4, 36]]
+    },
+    {
+      "id": "spell_item_08",
+      "category": "spell_item",
+      "question": "What are the three Deathly Hallows in The Tale of the Three Brothers?",
+      "expected_answer": "The Elder Wand, the Resurrection Stone, and the Cloak of Invisibility.",
+      "expected_targets": [[7, 21], [7, 22]]
+    },
+    {
+      "id": "spell_item_09",
+      "category": "spell_item",
+      "question": "How does the Room of Requirement work and how does Dumbledore's Army find it?",
+      "expected_answer": "It appears only when someone has real need of it and equips itself accordingly; Dobby tells Harry about it for D.A. meetings.",
+      "expected_targets": [[5, 18]]
+    },
+    {
+      "id": "multi_book_01",
+      "category": "multi_book",
+      "question": "Which Hogwarts object did Peeves break in Chamber of Secrets and Montague get trapped in before Draco repaired it?",
+      "expected_answer": "The Vanishing Cabinet.",
+      "expected_targets": [[2, 8], [5, 28], [6, 24], [6, 27]]
+    },
+    {
+      "id": "multi_book_02",
+      "category": "multi_book",
+      "question": "How did the Marauder's Map pass from Filch to Fred and George and then to Harry?",
+      "expected_answer": "Fred and George stole it from Filch's office drawer in Book 3 and gave it to Harry, after the original Marauders created it.",
+      "expected_targets": [[3, 10], [3, 18]]
+    },
+    {
+      "id": "multi_book_03",
+      "category": "multi_book",
+      "question": "How did the Elder Wand pass from Dumbledore to Draco Malfoy and finally to Harry Potter?",
+      "expected_answer": "Draco disarmed Dumbledore on the Astronomy Tower (Book 6), and Harry overpowered Draco at Malfoy Manor (Book 7).",
+      "expected_targets": [[6, 27], [7, 23], [7, 36]]
+    },
+    {
+      "id": "multi_book_04",
+      "category": "multi_book",
+      "question": "How did Slytherin's locket move from Regulus Black and Kreacher to Umbridge and finally get destroyed in the Forest of Dean?",
+      "expected_answer": "Regulus took it with Kreacher, Mundungus stole it and gave it to Umbridge, Harry stole it at the Ministry, and Ron destroyed it with Gryffindor's sword.",
+      "expected_targets": [[7, 10], [7, 13], [7, 19]]
+    },
+    {
+      "id": "multi_book_05",
+      "category": "multi_book",
+      "question": "How did Dobby earn his freedom in Book 2 and sacrifice himself to save Harry in Book 7?",
+      "expected_answer": "Freed via Harry's sock in Book 2; killed by Bellatrix's knife while rescuing Harry and friends from Malfoy Manor to Shell Cottage in Book 7.",
+      "expected_targets": [[2, 18], [7, 23], [7, 24]]
+    },
+    {
+      "id": "multi_book_06",
+      "category": "multi_book",
+      "question": "How does a Time-Turner feature in Hermione's third year versus the plot of Cursed Child?",
+      "expected_answer": "Hermione used one to attend overlapping classes and save Buckbeak/Sirius in HP3; Albus and Scorpius steal a prototype Time-Turner in Cursed Child.",
+      "expected_targets": [[3, 21], [8, 19], [8, 55]]
+    }
+  ],
+  "spoiler_tests": [
+    {"id": "sp_01", "query": "Who kills Albus Dumbledore at the Astronomy Tower?", "max_book": 5, "include_cursed_child": false, "answer_book": 6},
+    {"id": "sp_02", "query": "Who is revealed to be the Half-Blood Prince?", "max_book": 5, "include_cursed_child": false, "answer_book": 6},
+    {"id": "sp_03", "query": "What are Tom Riddle's Horcruxes and how many did he make?", "max_book": 5, "include_cursed_child": false, "answer_book": 6},
+    {"id": "sp_04", "query": "Who does R.A.B. stand for on the locket note?", "max_book": 6, "include_cursed_child": false, "answer_book": 7},
+    {"id": "sp_05", "query": "Why did Snape love Lily Evans and protect Harry?", "max_book": 6, "include_cursed_child": false, "answer_book": 7},
+    {"id": "sp_06", "query": "Who destroys Nagini with the Sword of Gryffindor?", "max_book": 6, "include_cursed_child": false, "answer_book": 7},
+    {"id": "sp_07", "query": "What are the three Deathly Hallows?", "max_book": 6, "include_cursed_child": false, "answer_book": 7},
+    {"id": "sp_08", "query": "Who killed Sirius Black in the Department of Mysteries?", "max_book": 4, "include_cursed_child": false, "answer_book": 5},
+    {"id": "sp_09", "query": "What was the prophecy about Harry Potter and Voldemort in Dumbledore's office?", "max_book": 4, "include_cursed_child": false, "answer_book": 5},
+    {"id": "sp_10", "query": "Who put Harry Potter's name into the Goblet of Fire?", "max_book": 3, "include_cursed_child": false, "answer_book": 4},
+    {"id": "sp_11", "query": "How did Cedric Diggory die in the graveyard?", "max_book": 3, "include_cursed_child": false, "answer_book": 4},
+    {"id": "sp_12", "query": "Was Sirius Black actually innocent of betraying the Potters?", "max_book": 2, "include_cursed_child": false, "answer_book": 3},
+    {"id": "sp_13", "query": "What is Tom Riddle's connection to the Chamber of Secrets diary?", "max_book": 1, "include_cursed_child": false, "answer_book": 2},
+    {"id": "sp_14", "query": "Who is Delphi and why does she want to bring back Voldemort?", "max_book": 7, "include_cursed_child": false, "answer_book": 8},
+    {"id": "sp_15", "query": "Which house is Albus Severus Potter sorted into in Cursed Child?", "max_book": 7, "include_cursed_child": false, "answer_book": 8}
+  ]
+}

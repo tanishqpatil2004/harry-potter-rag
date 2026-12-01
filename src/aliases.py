@@ -24,7 +24,7 @@ ALIAS_GROUPS: list[tuple[str, ...]] = [
     ("resurrection stone", "gaunt ring", "marvolo's ring", "deathly hallows"),
     ("salazar slytherin's locket", "slytherin's locket", "r.a.b.", "regulus black", "horcrux"),
     ("tom riddle's diary", "riddle's diary", "horcrux"),
-    ("rowena ravenclaw's diadem", "lost diadem", "grey lady", "helena ravenclaw"),
+    ("rowena ravenclaw's diadem", "lost diadem", "grey lady", "gray lady", "helena ravenclaw"),
     ("helga hufflepuff's cup", "hufflepuff's cup", "gringotts"),
     ("sorcerer's stone", "philosopher's stone", "nicholas flamel"),
     ("room of requirement", "come and go room"),
