@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pensieve — Harry Potter Canon RAG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --panel: #121726;
+      --panel-2: #181f33;
+      --border: rgba(212, 175, 55, 0.22);
+      --gold: #e4be63;
+      --gold-dim: #b49243;
+      --silver: #9bb4d8;
+      --text: #ece7dc;
+      --muted: #9aa3b8;
+      --green: #3ecf8e;
+      --red: #f26d6d;
+      --amber: #f5b942;
+      --blue: #60a5fa;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 10%, #1a2138 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+    }
+
+    /* Sidebar */
+    aside {
+      background: rgba(13, 17, 29, 0.94);
+      border-right: 1px solid var(--border);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .brand p {
+      margin: 5px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .control-group {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .control-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mode-list {
+      display: grid;
+      gap: 6px;
+    }
+    .mode-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { border-color: var(--gold-dim); background: rgba(228,190,99,0.06); }
+    .mode-btn.active {
+      background: rgba(228, 190, 99, 0.14);
+      border-color: var(--gold);
+    }
+    .mode-btn .m-title { font-size: 0.84rem; font-weight: 600; display: block; }
+    .mode-btn .m-desc { font-size: 0.72rem; color: var(--muted); display: block; margin-top: 2px; }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .spoiler-badge {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--silver);
+      background: rgba(155, 180, 216, 0.09);
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(155, 180, 216, 0.2);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .toggle-row input { width: 17px; height: 17px; accent-color: var(--gold); cursor: pointer; }
+
+    .status-card {
+      margin-top: auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--amber);
+    }
+    .dot.ok { background: var(--green); }
+
+    /* Main Content */
+    main {
+      padding: 28px 36px 60px;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin-bottom: 22px;
+    }
+    .hero h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.65rem;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 22px;
+    }
+    .chip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--silver);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .ask-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      resize: none;
+      outline: none;
+      min-height: 46px;
+      max-height: 150px;
+      padding: 6px 8px;
+      line-height: 1.45;
+    }
+    .send-btn {
+      background: linear-gradient(135deg, #d4af37, #b38728);
+      color: #11131a;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.15s ease;
+    }
+    .send-btn:hover { filter: brightness(1.08); }
+    .send-btn:disabled { opacity: 0.55; cursor: wait; }
+
+    /* Answer Area */
+    .result-card {
+      margin-top: 24px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: none;
+    }
+    .result-card.visible { display: block; }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-mode { background: rgba(96, 165, 250, 0.15); color: var(--blue); border: 1px solid rgba(96,165,250,0.3); }
+    .badge-time { background: rgba(255,255,255,0.06); color: var(--muted); }
+    .verdict-confirmed { background: rgba(62, 207, 142, 0.16); color: var(--green); border: 1px solid rgba(62,207,142,0.4); }
+    .verdict-myth { background: rgba(242, 109, 109, 0.16); color: var(--red); border: 1px solid rgba(242,109,109,0.4); }
+    .verdict-cc { background: rgba(245, 185, 66, 0.16); color: var(--amber); border: 1px solid rgba(245,185,66,0.4); }
+
+    .answer-body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.13rem;
+      line-height: 1.65;
+      color: #f3efe6;
+    }
+    .answer-body p { margin: 0 0 12px; }
+    .answer-body blockquote {
+      margin: 12px 0;
+      padding: 10px 16px;
+      border-left: 3px solid var(--gold);
+      background: rgba(228, 190, 99, 0.07);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+    .answer-body strong { color: #fff6dc; }
+    .cite-pill {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(228, 190, 99, 0.14);
+      border: 1px solid rgba(228, 190, 99, 0.35);
+      border-radius: 5px;
+      padding: 1px 6px;
+      margin: 0 2px;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .cite-pill:hover { background: rgba(228, 190, 99, 0.28); }
+
+    .sources-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .sources-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+    .source-card {
+      background: var(--panel-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .source-card:hover { border-color: var(--gold); }
+    .source-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+    .source-tier {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(155,180,216,0.12);
+      color: var(--silver);
+    }
+    .source-tier.cc { background: rgba(245,185,66,0.15); color: var(--amber); }
+    .source-snippet {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    details.trace-box {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    details.trace-box summary { cursor: pointer; color: var(--silver); }
+    details.trace-box ul { margin: 8px 0 0; padding-left: 18px; }
+
+    /* Passage Drawer Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.72);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(520px, 92vw);
+      background: #101524;
+      border-left: 1px solid var(--border);
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .drawer-head h3 {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      color: var(--gold);
+      font-size: 1.08rem;
+    }
+    .close-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .drawer-text {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      body { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; }
+      main { padding: 20px 16px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <h1>THE PENSIEVE</h1>
+      <p>Canon-strict Harry Potter RAG across Books 1–7 &amp; Cursed Child, powered by LangChain + Groq.</p>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label">Oracle Mode</div>
+      <div class="mode-list" id="modeList">
+        <button class="mode-btn active" data-mode="auto">
+          <span class="m-title">Auto-Detect</span>
+          <span class="m-desc">Groq fast router picks the optimal mode</span>
+        </button>
+        <button class="mode-btn" data-mode="oracle">
+          <span class="m-title">Exact Canon Oracle</span>
+          <span class="m-desc">Grounded lore answers with page citations</span>
+        </button>
+        <button class="mode-btn" data-mode="timeline">
+          <span class="m-title">Timeline Tracer</span>
+          <span class="m-desc">Chronological arc across Books 1–7</span>
+        </button>
+        <button class="mode-btn" data-mode="quote">
+          <span class="m-title">Accio Quote</span>
+          <span class="m-desc">Exact verbatim quotes &amp; page locator</span>
+        </button>
+        <button class="mode-btn" data-mode="fact_check">
+          <span class="m-title">Marauder's Fact-Check</span>
+          <span class="m-desc">Verify theories &amp; debunk movie myths</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label">
+        <span>Spoiler Shield</span>
+        <span id="bookNumLabel">Book 7</span>
+      </div>
+      <input type="range" id="spoilerSlider" min="1" max="7" value="7" />
+      <div class="spoiler-badge" id="spoilerBookName">Up to: Deathly Hallows (All 7 Books)</div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label">Canon Tier</div>
+      <label class="toggle-row">
+        <span>Include <em>Cursed Child</em></span>
+        <input type="checkbox" id="ccToggle" checked />
+      </label>
+    </div>
+
+    <div class="status-card" id="statusCard">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Checking Pensieve index...</span>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h2>Ask the Hogwarts Library</h2>
+      <p>Hybrid BGE + BM25 + CrossEncoder retrieval with alias expansion, CRAG grading, and exact chapter citations.</p>
+    </div>
+
+    <div class="prompt-chips">
+      <button class="chip" data-mode="oracle" data-q="Who was the true master of the Elder Wand at the end of Deathly Hallows and why?">True master of the Elder Wand?</button>
+      <button class="chip" data-mode="timeline" data-q="Trace every appearance and mention of the Vanishing Cabinet across the series.">Trace the Vanishing Cabinet</button>
+      <button class="chip" data-mode="quote" data-q="Find the exact quote where Dumbledore asks Harry if he put his name in the Goblet of Fire.">Accio: Goblet of Fire quote</button>
+      <button class="chip" data-mode="fact_check" data-q="Fact-check: Dumbledore yelled furiously at Harry when asking if he put his name into the Goblet of Fire.">Myth check: Dumbledore yelled?</button>
+      <button class="chip" data-mode="oracle" data-q="Who is Delphi in Harry Potter and the Cursed Child and who are her parents?">Who is Delphi (Cursed Child)?</button>
+    </div>
+
+    <div class="ask-box">
+      <textarea id="queryInput" rows="2" placeholder="Ask anything about Harry Potter canon, trace an object across books, find a verbatim quote, or fact-check a movie myth..."></textarea>
+      <button class="send-btn" id="askBtn">Consult Pensieve</button>
+    </div>
+
+    <section class="result-card" id="resultCard">
+      <div class="result-meta" id="resultMeta"></div>
+      <div class="answer-body" id="answerBody"></div>
+      <div class="sources-section">
+        <div class="sources-title">Verified Book Passages (Click to Inspect)</div>
+        <div class="sources-grid" id="sourcesGrid"></div>
+      </div>
+      <details class="trace-box" id="traceBox">
+        <summary>Pensieve Retrieval &amp; Groq CRAG Trace</summary>
+        <ul id="traceList"></ul>
+      </details>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawerTitle">Source Passage</h3>
+          <div id="drawerSub" style="font-size:0.78rem;color:var(--muted);margin-top:4px;"></div>
+        </div>
+        <button class="close-btn" id="closeDrawer">Close</button>
+      </div>
+      <div class="drawer-text" id="drawerText"></div>
+    </div>
+  </div>
+
+  <script>
+    const BOOK_NAMES = {
+      1: "Book 1: Sorcerer's Stone",
+      2: "Book 2: Chamber of Secrets",
+      3: "Book 3: Prisoner of Azkaban",
+      4: "Book 4: Goblet of Fire",
+      5: "Book 5: Order of the Phoenix",
+      6: "Book 6: Half-Blood Prince",
+      7: "Book 7: Deathly Hallows (All 7 Books)"
+    };
+
+    let selectedMode = "auto";
+    let lastCitations = [];
+
+    const modeBtns = document.querySelectorAll(".mode-btn");
+    const spoilerSlider = document.getElementById("spoilerSlider");
+    const bookNumLabel = document.getElementById("bookNumLabel");
+    const spoilerBookName = document.getElementById("spoilerBookName");
+    const ccToggle = document.getElementById("ccToggle");
+    const queryInput = document.getElementById("queryInput");
+    const askBtn = document.getElementById("askBtn");
+    const resultCard = document.getElementById("resultCard");
+    const resultMeta = document.getElementById("resultMeta");
+    const answerBody = document.getElementById("answerBody");
+    const sourcesGrid = document.getElementById("sourcesGrid");
+    const traceList = document.getElementById("traceList");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        modeBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMode = btn.dataset.mode;
+      });
+    });
+
+    spoilerSlider.addEventListener("input", () => {
+      const val = Number(spoilerSlider.value);
+      bookNumLabel.textContent = `Book ${val}`;
+      spoilerBookName.textContent = `Up to: ${BOOK_NAMES[val]}`;
+    });
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        queryInput.value = chip.dataset.q;
+        if (chip.dataset.mode) {
+          selectedMode = chip.dataset.mode;
+          modeBtns.forEach(b => b.classList.toggle("active", b.dataset.mode === selectedMode));
+        }
+        submitQuery();
+      });
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderMarkdownWithCitations(md) {
+      let html = escapeHtml(md);
+      // Blockquotes
+      html = html.replace(/^&gt;\s?(.*)$/gm, "<blockquote>$1</blockquote>");
+      // Bold and italics
+      html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+      // Headings
+      html = html.replace(/^###\s+(.*)$/gm, "<h4 style='color:var(--gold);margin:14px 0 6px;font-family:Cinzel,serif;'>$1</h4>");
+      html = html.replace(/^##\s+(.*)$/gm, "<h3 style='color:var(--gold);margin:16px 0 8px;font-family:Cinzel,serif;'>$1</h3>");
+      // Clickable citations [1], [2]
+      html = html.replace(/\[(\d+)\]/g, (_, n) => {
+        const idx = Number(n) - 1;
+        if (idx >= 0 && idx < lastCitations.length) {
+          return `<span class="cite-pill" data-cite-idx="${idx}" title="${escapeHtml(lastCitations[idx].citation_label)}">[${n}]</span>`;
+        }
+        return `[${n}]`;
+      });
+      // Paragraphs & line breaks
+      html = html
+        .split(/\n{2,}/)
+        .map(block => block.startsWith("<h") || block.startsWith("<blockquote") ? block : `<p>${block.replace(/\n/g, "<br/>")}</p>`)
+        .join("");
+      return html;
+    }
+
+    function openPassage(idx) {
+      const c = lastCitations[idx];
+      if (!c) return;
+      document.getElementById("drawerTitle").textContent = `[${idx + 1}] ${c.citation_label}`;
+      document.getElementById("drawerSub").textContent = `${c.book_title} • ${c.canon_tier === "core_novel" ? "Core Novel" : "Cursed Child Play"}`;
+      document.getElementById("drawerText").textContent = c.text;
+      drawerBackdrop.classList.add("open");
+    }
+
+    document.getElementById("closeDrawer").addEventListener("click", () => drawerBackdrop.classList.remove("open"));
+    drawerBackdrop.addEventListener("click", (e) => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
+    });
+
+    async function submitQuery() {
+      const query = queryInput.value.trim();
+      if (query.length < 2) return;
+
+      askBtn.disabled = true;
+      askBtn.textContent = "Searching...";
+
+      try {
+        const resp = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            query,
+            mode: selectedMode,
+            max_book: Number(spoilerSlider.value),
+            include_cursed_child: ccToggle.checked,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Request failed");
+
+        lastCitations = data.citations || [];
+        resultCard.classList.add("visible");
+
+        let metaHtml = `<span class="badge badge-mode">Mode: ${escapeHtml(data.effective_mode)}</span>`;
+        if (data.verdict) {
+          const vLower = data.verdict.toLowerCase();
+          const vCls = vLower.includes("confirmed")
+            ? "verdict-confirmed"
+            : vLower.includes("cursed")
+            ? "verdict-cc"
+            : "verdict-myth";
+          metaHtml += `<span class="badge ${vCls}">${escapeHtml(data.verdict)}</span>`;
+        }
+        metaHtml += `<span class="badge badge-time">${data.elapsed_ms} ms</span>`;
+        resultMeta.innerHTML = metaHtml;
+
+        answerBody.innerHTML = renderMarkdownWithCitations(data.answer);
+        answerBody.querySelectorAll(".cite-pill").forEach(el => {
+          el.addEventListener("click", () => openPassage(Number(el.dataset.citeIdx)));
+        });
+
+        sourcesGrid.innerHTML = lastCitations.map((c, idx) => `
+          <div class="source-card" data-idx="${idx}">
+            <div class="source-head">
+              <span>[${idx + 1}] ${escapeHtml(c.short_code)} · p.${c.page_start}</span>
+              <span class="source-tier ${c.canon_tier === 'cursed_child' ? 'cc' : ''}">${c.canon_tier === 'core_novel' ? 'Core' : 'Cursed Child'}</span>
+            </div>
+            <div style="font-size:0.75rem;color:var(--text);margin-bottom:4px;font-weight:500;">${escapeHtml(c.section_title)}</div>
+            <div class="source-snippet">${escapeHtml(c.text)}</div>
+          </div>
+        `).join("");
+        sourcesGrid.querySelectorAll(".source-card").forEach(card => {
+          card.addEventListener("click", () => openPassage(Number(card.dataset.idx)));
+        });
+
+        traceList.innerHTML = (data.trace || []).map(t => `<li>${escapeHtml(t)}</li>`).join("");
+      } catch (err) {
+        resultCard.classList.add("visible");
+        resultMeta.innerHTML = `<span class="badge verdict-myth">Error</span>`;
+        answerBody.innerHTML = `<p>${escapeHtml(err.message)}</p>`;
+        sourcesGrid.innerHTML = "";
+        traceList.innerHTML = "";
+      } finally {
+        askBtn.disabled = false;
+        askBtn.textContent = "Consult Pensieve";
+      }
+    }
+
+    askBtn.addEventListener("click", submitQuery);
+    queryInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        submitQuery();
+      }
+    });
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const h = await res.json();
+        const dot = document.getElementById("statusDot");
+        const txt = document.getElementById("statusText");
+        if (h.index_ready) {
+          dot.classList.add("ok");
+          txt.textContent = `Ready · ${h.total_parents.toLocaleString()} passages · ${h.cuda_available ? "CUDA GPU" : "CPU"} · ${h.main_model}`;
+        } else {
+          txt.textContent = "Index missing — run scripts/build_index.py";
+        }
+      } catch {
+        document.getElementById("statusText").textContent = "Server unreachable";
+      }
+    }
+    loadHealth();
+  </script>
+</body>
+</html>
